@@ -85,6 +85,9 @@ const ChartContainer = forwardRef<ChartContainerRef, ChartContainerProps>(
     const drawingStateRef = useRef<{ firstPoint: { price: number; time: number } | null }>({ firstPoint: null })
     const rsiRORef = useRef<ResizeObserver | null>(null)
     const macdRORef = useRef<ResizeObserver | null>(null)
+    // Mirror candles in a ref so the async chart init can read the latest value
+    const candlesRef = useRef<Candle[]>([])
+    useEffect(() => { candlesRef.current = candles }, [candles])
 
     const drawModeRef = useRef(drawMode)
     useEffect(() => { drawModeRef.current = drawMode }, [drawMode])
@@ -192,6 +195,13 @@ const ChartContainer = forwardRef<ChartContainerRef, ChartContainerProps>(
         })
         chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.82, bottom: 0 }, visible: false })
         volumeSeriesRef.current = vs
+
+        // If candles already loaded before chart was ready, populate now
+        if (candlesRef.current.length) {
+          cs.setData(candlesRef.current.map(c => ({ time: c.time as Time, open: c.open, high: c.high, low: c.low, close: c.close })) as CandlestickData[])
+          vs.setData(candlesRef.current.map(c => ({ time: c.time as Time, value: c.volume, color: c.close >= c.open ? 'rgba(0,229,176,0.18)' : 'rgba(255,61,90,0.18)' })) as HistogramData[])
+          chart.timeScale().fitContent()
+        }
 
         chart.subscribeClick((param) => {
           if (!drawModeRef.current || !param.point || !param.time) return
