@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Visual Companion</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 2rem; background: #1e1e1e; color: #fff; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .card { background: #2d2d2d; padding: 2rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid #7DC242; }
+        h1 { color: #7DC242; }
+        .diff-remove { color: #ff6b6b; text-decoration: line-through; }
+        .diff-add { color: #7DC242; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Experience Tailoring Strategies</h1>
+        <p>Based on Reddit/StackOverflow research, we have a few ways to safely tailor your resume bullets without AI inventing false facts (hallucinations).</p>
+        
+        <div class="card">
+            <h3>Approach A: Strict Keyword Injection (Safest)</h3>
+            <p>Claude keeps your exact sentence structure but swaps in keywords from the Job Description.</p>
+            <p><strong>Original:</strong> Built a web app using React and Node.</p>
+            <p><strong>Tailored:</strong> Built a <span class="diff-add">scalable</span> web app using React<span class="diff-add">.js</span> and Node<span class="diff-add">.js to meet high-availability requirements</span>.</p>
+        </div>
+
+        <div class="card">
+            <h3>Approach B: The "XYZ" Rewrite (High Impact)</h3>
+            <p>Claude completely rewrites the bullet to match the Google XYZ formula (Accomplished X, as measured by Y, by doing Z), using only facts from your profile.</p>
+            <p><strong>Original:</strong> Built a web app using React and Node.</p>
+            <p><strong>Tailored:</strong> <span class="diff-add">Engineered a full-stack web application</span> using React and Node, <span class="diff-add">delivering a modern user experience in alignment with project goals.</span></p>
+        </div>
+
+        <div class="card">
+            <h3>Approach C: Contextual Selection (Best for "Master Resumes")</h3>
+            <p>You provide a massive "Master" list of all your bullets. Claude picks the 3-4 most relevant bullets for the specific job and slightly tweaks them for context, hiding the irrelevant ones.</p>
+        </div>
+    </div>
+</body>
+</html>

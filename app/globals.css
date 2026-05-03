@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg0: #060910;
+  --bg1: #0b0f18;
+  --bg2: #0f1520;
+  --bg3: #141c28;
+  --bg4: #1a2335;
+  --bg5: #212d42;
+  --accent: #00e5b0;
+  --accent-dim: rgba(0,229,176,0.12);
+  --accent2: #0099ff;
+  --accent2-dim: rgba(0,153,255,0.12);
+  --accent3: #ff6b35;
+  --bull: #00e5b0;
+  --bear: #ff3d5a;
+  --bull-dim: rgba(0,229,176,0.12);
+  --bear-dim: rgba(255,61,90,0.12);
+  --text0: #eef2ff;
+  --text1: #7b8db0;
+  --text2: #3d4f6e;
+  --text3: #253040;
+  --border: rgba(255,255,255,0.055);
+  --border2: rgba(255,255,255,0.09);
+  --border3: rgba(255,255,255,0.14);
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --font: 'Syne', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --glow-green: 0 0 24px rgba(0,229,176,0.25);
+  --glow-blue: 0 0 24px rgba(0,153,255,0.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: var(--bg0);
+  color: var(--text0);
+  font-family: var(--font);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 3px; height: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg5); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text2); }
+
+.font-mono { font-family: var(--mono) !important; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-fade-in { animation: fade-in 0.25s ease forwards; }
+.animate-slide-down { animation: slide-down 0.25s ease forwards; }
+
+.shimmer-bg {
+  background: linear-gradient(90deg, var(--bg3) 25%, var(--bg4) 50%, var(--bg3) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Grid background on body ── */
+body {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ── Accent glow line under header ── */
+header {
+  box-shadow: 0 1px 0 rgba(0,229,176,0.08), 0 4px 24px rgba(0,0,0,0.4);
+}
+
+/* ── Smooth price flash ── */
+@keyframes price-flash-bull {
+  0%   { color: #00e5b0; text-shadow: 0 0 12px rgba(0,229,176,0.8); }
+  100% { color: inherit; text-shadow: none; }
+}
+@keyframes price-flash-bear {
+  0%   { color: #ff3d5a; text-shadow: 0 0 12px rgba(255,61,90,0.8); }
+  100% { color: inherit; text-shadow: none; }
+}
+.flash-bull { animation: price-flash-bull 0.6s ease forwards; }
+.flash-bear { animation: price-flash-bear 0.6s ease forwards; }
+
+/* ── Chart toolbar hover glow ── */
+button:focus-visible { outline: 1px solid rgba(0,229,176,0.4); outline-offset: 2px; }
+
+/* ── Sidebar tab active indicator ── */
+.tab-active-line {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+/* ── Analysis card glow border ── */
+@keyframes border-pulse {
+  0%, 100% { border-color: rgba(0,229,176,0.2); }
+  50%       { border-color: rgba(0,229,176,0.45); }
+}
+.analysis-card-active {
+  animation: border-pulse 2.5s ease infinite;
+}
+
+/* ── Scrollbar on sidebar ── */
+.sidebar-scroll::-webkit-scrollbar       { width: 2px; }
+.sidebar-scroll::-webkit-scrollbar-thumb { background: var(--bg5); border-radius: 1px; }
+
+/* ── News item left accent ── */
+.news-bull    { border-left: 2px solid rgba(0,229,176,0.5) !important; }
+.news-bear    { border-left: 2px solid rgba(255,61,90,0.5) !important; }
+.news-neutral { border-left: 2px solid rgba(255,107,53,0.4) !important; }
+
+/* ── Skeleton shimmer fix (brighter) ── */
+.shimmer-bg {
+  background: linear-gradient(90deg, var(--bg3) 25%, var(--bg5) 50%, var(--bg3) 75%) !important;
+  background-size: 200% 100% !important;
+}
+
+/* ── Analyze button pulse ring ── */
+@keyframes ring-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0,229,176,0.4), 0 0 20px rgba(0,229,176,0.35); }
+  70%  { box-shadow: 0 0 0 8px rgba(0,229,176,0), 0 0 20px rgba(0,229,176,0.35); }
+  100% { box-shadow: 0 0 0 0 rgba(0,229,176,0), 0 0 20px rgba(0,229,176,0.35); }
+}
+.analyze-ring { animation: ring-pulse 2s infinite; }
